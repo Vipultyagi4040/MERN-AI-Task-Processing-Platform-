@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - target: { kind: Ingress, name: ai-task-platform }
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: staging.ai-task.local
+  - target: { kind: Deployment, name: backend }
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
